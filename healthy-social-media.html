@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Healthy Social Media Features</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1a2e;
+    --white: #ffffff;
+    --ease: cubic-bezier(0.77, 0, 0.175, 1);
+  }
+
+  html, body {
+    width: 100%; height: 100%;
+    overflow: hidden;
+    font-family: 'Sora', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: pan-y;
+  }
+
+  /* ===== OUTER WRAPPER ===== */
+  .outer {
+    width: 100vw;
+    height: 100dvh;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* ===== TRACK ===== */
+  .track {
+    display: flex;
+    width: calc(6 * 100vw);
+    height: 100%;
+    transition: transform 0.65s var(--ease);
+  }
+
+  /* ===== PANELS ===== */
+  .panel {
+    width: 100vw;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(1.5rem, 5vw, 3rem) clamp(1rem, 5vw, 2.5rem);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .panel-0 { background: linear-gradient(145deg, #c7e3ff, #a8d4ff); }
+  .panel-1 { background: linear-gradient(145deg, #b8f0d0, #8de4b0); }
+  .panel-2 { background: linear-gradient(145deg, #f5cfe8, #edaed5); }
+  .panel-3 { background: linear-gradient(145deg, #fde4a0, #fdd070); }
+  .panel-4 { background: linear-gradient(145deg, #d0d4ff, #b8beff); }
+  .panel-5 { background: linear-gradient(145deg, #b8f2df, #8de8c8); }
+
+  /* ===== PANEL TEXT ===== */
+  .panel-label {
+    font-family: 'Space Mono', monospace;
+    font-size: clamp(9px, 2vw, 11px);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(0,0,0,0.4);
+    margin-bottom: clamp(0.6rem, 2vh, 1.2rem);
+  }
+
+  .panel-title {
+    font-size: clamp(1.5rem, 5vw, 2.4rem);
+    font-weight: 800;
+    color: var(--ink);
+    text-align: center;
+    line-height: 1.15;
+    margin-bottom: clamp(0.5rem, 1.5vh, 0.9rem);
+  }
+
+  .panel-desc {
+    font-size: clamp(0.8rem, 2.2vw, 1rem);
+    color: rgba(26,26,46,0.65);
+    text-align: center;
+    max-width: 380px;
+    line-height: 1.65;
+    margin-bottom: clamp(1.2rem, 3vh, 2.2rem);
+  }
+
+  /* ===== ANIM BOX ===== */
+  .anim-box {
+    background: rgba(255,255,255,0.72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 28px;
+    padding: clamp(1.2rem, 3vw, 1.8rem) clamp(1.4rem, 4vw, 2.2rem);
+    min-width: min(280px, 88vw);
+    max-width: min(360px, 90vw);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(8px, 2vw, 14px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.08), 0 2px 8px rgba(0,0,0,0.04);
+  }
+
+  /* ===== PANEL 0 — Caught up ===== */
+  .checkcircle {
+    width: clamp(60px, 12vw, 80px);
+    height: clamp(60px, 12vw, 80px);
+    border-radius: 50%;
+    background: #3b82f6;
+    display: flex; align-items: center; justify-content: center;
+    animation: popPulse 1.6s ease infinite;
+  }
+  .checkcircle svg { width: 55%; height: 55%; }
+  @keyframes popPulse {
+    0%,100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(59,130,246,0.45); }
+    50% { transform: scale(1.1); box-shadow: 0 0 0 18px rgba(59,130,246,0); }
+  }
+  .caught-text {
+    font-weight: 700; font-size: clamp(0.9rem, 2.5vw, 1.1rem); color: #1e40af;
+    animation: textPop 2.4s ease infinite;
+  }
+  .caught-sub { font-size: clamp(0.7rem, 1.8vw, 0.82rem); color: #64748b; }
+  @keyframes textPop {
+    0%,100% { opacity: 0.5; transform: translateY(4px); }
+    50% { opacity: 1; transform: translateY(0); }
+  }
+  .confetti-wrap {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; overflow: hidden;
+  }
+  .cdot {
+    position: absolute; border-radius: 50%; opacity: 0;
+    animation: confloat 3.5s ease-in infinite;
+  }
+  @keyframes confloat {
+    0% { opacity: 0; transform: translateY(0) scale(0.5) rotate(0deg); }
+    15% { opacity: 0.9; transform: translateY(-30px) scale(1); }
+    100% { opacity: 0; transform: translateY(-280px) rotate(360deg); }
+  }
+
+  /* ===== PANEL 1 — Time reminder ===== */
+  .clock-outer {
+    width: clamp(70px, 14vw, 90px);
+    height: clamp(70px, 14vw, 90px);
+    position: relative;
+  }
+  .clock-face {
+    width: 100%; height: 100%; border-radius: 50%;
+    border: 4px solid #059669; background: white;
+    position: relative;
+    box-shadow: 0 0 0 6px rgba(5,150,105,0.12);
+  }
+  .clock-hand {
+    position: absolute; bottom: 50%; left: 50%;
+    transform-origin: bottom center;
+    border-radius: 4px; background: #059669;
+  }
+  .h-hour { width: 4px; height: 28%; margin-left: -2px; animation: rotate 12s linear infinite; }
+  .h-min  { width: 3px; height: 36%; margin-left: -1.5px; animation: rotate 4s linear infinite; }
+  @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  .clock-center {
+    position: absolute; top:50%; left:50%;
+    width: 8%; height: 8%; min-width: 6px; min-height: 6px;
+    border-radius:50%; background:#059669;
+    transform:translate(-50%,-50%);
+  }
+  .nudge-banner {
+    background: #d1fae5; border-radius: 14px; padding: 8px 18px;
+    font-size: clamp(0.72rem, 2vw, 0.85rem); font-weight: 600; color: #065f46;
+    animation: blink 2.5s ease infinite;
+  }
+  @keyframes blink {
+    0%,100% { opacity: 0.55; transform: scale(0.97); }
+    50% { opacity: 1; transform: scale(1); }
+  }
+  .nudge-sub { font-size: clamp(0.65rem, 1.8vw, 0.77rem); color: #065f46; text-align: center; }
+
+  /* ===== PANEL 2 — Hidden likes ===== */
+  .post-preview {
+    display: flex; gap: 10px; align-items: center;
+    background: white; border-radius: 14px;
+    padding: 10px 14px; width: 100%;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .p-avatar { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg,#a78bfa,#f472b6); flex-shrink: 0; }
+  .p-lines { flex: 1; display: flex; flex-direction: column; gap: 5px; }
+  .p-line { height: 8px; border-radius: 4px; background: #e2e8f0; }
+  .l1 { width: 80%; } .l2 { width: 52%; }
+  .heart-row { display: flex; align-items: center; gap: 10px; }
+  .heart-icon {
+    font-size: clamp(1.6rem, 5vw, 2.2rem);
+    animation: heartbeat 1.8s ease infinite;
+    display: inline-block;
+  }
+  @keyframes heartbeat {
+    0%,100% { transform: scale(1); }
+    25% { transform: scale(1.2); }
+    50% { transform: scale(0.95); }
+  }
+  .hidden-badge {
+    background: #f3e8ff; border-radius: 20px; padding: 5px 16px;
+    font-size: clamp(0.72rem, 2vw, 0.82rem); font-weight: 600; color: #7c3aed;
+    animation: blurIn 3s ease infinite;
+  }
+  @keyframes blurIn {
+    0%,35% { filter: blur(5px); opacity: 0.4; }
+    55%,100% { filter: blur(0); opacity: 1; }
+  }
+  .likes-sub { font-size: clamp(0.65rem, 1.8vw, 0.77rem); color: #7c3aed; text-align: center; }
+
+  /* ===== PANEL 3 — Opt-in notifs ===== */
+  .bell-wrap { position: relative; display: inline-block; line-height: 1; }
+  .bell { font-size: clamp(2rem, 6vw, 2.8rem); display: block; animation: ring 3s ease infinite; }
+  @keyframes ring {
+    0%,100% { transform: rotate(0deg); }
+    8%  { transform: rotate(18deg); }
+    16% { transform: rotate(-14deg); }
+    24% { transform: rotate(10deg); }
+    32% { transform: rotate(-6deg); }
+    40% { transform: rotate(0deg); }
+  }
+  .notif-dot {
+    position: absolute; top: 2px; right: 0;
+    width: 13px; height: 13px; border-radius: 50%;
+    background: #ef4444; border: 2px solid white;
+    animation: dotPulse 2s ease infinite;
+  }
+  @keyframes dotPulse {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.35); }
+  }
+  .toggle-list { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+  .toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .toggle-label { font-size: clamp(0.72rem, 2vw, 0.82rem); color: #92400e; font-weight: 500; }
+  .toggle {
+    width: 40px; height: 22px; border-radius: 11px; position: relative; flex-shrink: 0;
+    transition: background 0.4s;
+  }
+  .toggle.on  { background: #d97706; }
+  .toggle.off { background: #d1d5db; }
+  .toggle::after {
+    content: ''; position: absolute; top: 2px;
+    width: 18px; height: 18px; border-radius: 50%; background: white;
+    transition: left 0.4s;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.18);
+  }
+  .toggle.on::after  { left: 20px; }
+  .toggle.off::after { left: 2px; }
+
+  /* ===== PANEL 4 — Quiet hours ===== */
+  .moon-sun { display: flex; gap: 16px; align-items: center; }
+  .moon-icon { font-size: clamp(2rem, 6vw, 2.8rem); animation: moonGlow 3s ease infinite; }
+  .sun-icon  { font-size: clamp(2rem, 6vw, 2.8rem); animation: sunSpin 6s linear infinite; display: block; }
+  @keyframes moonGlow {
+    0%,100% { filter: drop-shadow(0 0 4px #6366f1); }
+    50% { filter: drop-shadow(0 0 16px #818cf8); }
+  }
+  @keyframes sunSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  .arrow-icon { font-size: 1.2rem; color: #6366f1; font-weight: 300; }
+  .quiet-label { font-size: clamp(0.72rem, 2vw, 0.82rem); color: #4338ca; font-weight: 600; }
+  .quiet-bar { width: 100%; background: #e0e7ff; border-radius: 12px; height: 14px; position: relative; overflow: hidden; }
+  .quiet-fill {
+    position: absolute; top: 0; left: 0; height: 100%;
+    background: linear-gradient(90deg, #6366f1, #818cf8);
+    border-radius: 12px;
+    animation: quietSlide 4s ease-in-out infinite;
+  }
+  @keyframes quietSlide {
+    0% { width: 0%; }
+    65% { width: 78%; }
+    85% { width: 78%; }
+    100% { width: 0%; }
+  }
+  .quiet-sub { font-size: clamp(0.65rem, 1.8vw, 0.77rem); color: #4338ca; text-align: center; }
+
+  /* ===== PANEL 5 — Chronological ===== */
+  .chron-header { font-size: clamp(0.7rem, 1.8vw, 0.8rem); color: #047857; font-weight: 600; width: 100%; padding-left: 2px; opacity: 0.75; margin-bottom: 4px; }
+  .feed-list { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+  .feed-item {
+    display: flex; gap: 10px; align-items: center;
+    background: white; border-radius: 14px; padding: 9px 12px;
+    opacity: 0;
+    animation: slideItem 0.55s ease forwards;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .feed-item:nth-child(1) { animation-delay: 0s; }
+  .feed-item:nth-child(2) { animation-delay: 0.6s; }
+  .feed-item:nth-child(3) { animation-delay: 1.2s; }
+  @keyframes slideItem {
+    from { opacity: 0; transform: translateX(-16px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+  .f-avatar { width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0; }
+  .fa1 { background: linear-gradient(135deg, #34d399, #059669); }
+  .fa2 { background: linear-gradient(135deg, #60a5fa, #2563eb); }
+  .fa3 { background: linear-gradient(135deg, #f472b6, #db2777); }
+  .f-lines { flex: 1; display: flex; flex-direction: column; gap: 5px; }
+  .f-line { height: 7px; border-radius: 4px; background: #e5e7eb; }
+  .fl1 { width: 75%; } .fl2 { width: 48%; }
+  .f-time { font-size: clamp(0.62rem, 1.6vw, 0.72rem); color: #10b981; font-weight: 600; font-family: 'Space Mono', monospace; white-space: nowrap; }
+  .feed-loop-wrap { animation: feedLoop 4.5s ease-in-out infinite; }
+  @keyframes feedLoop {
+    0%,100% { opacity: 0.25; }
+    25%,80% { opacity: 1; }
+  }
+
+  /* ===== PROGRESS BAR ===== */
+  .progress-bar {
+    position: fixed; top: 0; left: 0; height: 3px; z-index: 20;
+    background: rgba(0,0,0,0.22); border-radius: 0 3px 3px 0;
+    transition: width 0.65s var(--ease);
+    pointer-events: none;
+  }
+
+  /* ===== DOTS ===== */
+  .dots-nav {
+    position: fixed; bottom: 1.6rem; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 8px; z-index: 20;
+  }
+  .dot-btn {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: rgba(0,0,0,0.2); border: none; cursor: pointer;
+    transition: background 0.3s, transform 0.3s; padding: 0;
+  }
+  .dot-btn.active { background: rgba(0,0,0,0.5); transform: scale(1.4); }
+
+  /* ===== ARROWS ===== */
+  .arrow-btn {
+    position: fixed; top: 50%; transform: translateY(-50%);
+    background: rgba(255,255,255,0.6); border: none; border-radius: 50%;
+    width: clamp(38px, 8vw, 48px); height: clamp(38px, 8vw, 48px);
+    font-size: clamp(1rem, 2.5vw, 1.3rem); cursor: pointer; z-index: 20;
+    display: flex; align-items: center; justify-content: center;
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+    transition: background 0.2s, opacity 0.3s;
+  }
+  .arrow-btn:hover { background: rgba(255,255,255,0.92); }
+  .arrow-btn:disabled { opacity: 0.2; pointer-events: none; }
+  .arrow-left  { left: clamp(0.6rem, 2vw, 1.2rem); }
+  .arrow-right { right: clamp(0.6rem, 2vw, 1.2rem); }
+
+  /* ===== SLIDE COUNTER ===== */
+  .slide-counter {
+    position: fixed; top: 1rem; right: 1.2rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px; color: rgba(0,0,0,0.35); z-index: 20;
+  }
+
+  /* ===== HINT ===== */
+  .hint {
+    position: fixed; bottom: 3.4rem; left: 50%; transform: translateX(-50%);
+    font-size: 0.7rem; font-family: 'Space Mono', monospace;
+    color: rgba(0,0,0,0.3); white-space: nowrap; z-index: 20;
+    animation: hintFade 3.5s ease 1.2s forwards; opacity: 0;
+  }
+  @keyframes hintFade {
+    0% { opacity:0; } 20% { opacity:1; } 70% { opacity:1; } 100% { opacity:0; }
+  }
+
+  /* Mobile — hide arrows on very small screens, rely on swipe */
+  @media (max-width: 400px) {
+    .arrow-btn { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+<div class="slide-counter" id="slideCounter">1 / 6</div>
+
+<div class="outer" id="outer">
+  <div class="track" id="track">
+
+    <!-- PANEL 0 -->
+    <div class="panel panel-0">
+      <div class="confetti-wrap" id="confettiWrap"></div>
+      <div class="panel-label">Feature 01 / 06</div>
+      <div class="panel-title">"You're caught up"<br>stopping cue</div>
+      <div class="panel-desc">A gentle signal that you've seen everything new — permission to put the phone down.</div>
+      <div class="anim-box">
+        <div class="checkcircle">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9 21L17 29L31 13" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="caught-text">You're all caught up!</div>
+        <div class="caught-sub">Posts from the last 3 days</div>
+      </div>
+    </div>
+
+    <!-- PANEL 1 -->
+    <div class="panel panel-1">
+      <div class="panel-label">Feature 02 / 06</div>
+      <div class="panel-title">Time reminder<br>after 10 minutes</div>
+      <div class="panel-desc">A soft nudge surfaces after 10 minutes of scrolling — putting you back in control of your time.</div>
+      <div class="anim-box">
+        <div class="clock-outer">
+          <div class="clock-face">
+            <div class="clock-hand h-hour"></div>
+            <div class="clock-hand h-min"></div>
+            <div class="clock-center"></div>
+          </div>
+        </div>
+        <div class="nudge-banner">⏱ You've been here 10 min</div>
+        <div class="nudge-sub">Take a breath — come back when you're ready.</div>
+      </div>
+    </div>
+
+    <!-- PANEL 2 -->
+    <div class="panel panel-2">
+      <div class="panel-label">Feature 03 / 06</div>
+      <div class="panel-title">Hidden<br>like counts</div>
+      <div class="panel-desc">Like counts disappear so you post for expression — not to chase a validation score.</div>
+      <div class="anim-box">
+        <div class="post-preview">
+          <div class="p-avatar"></div>
+          <div class="p-lines">
+            <div class="p-line l1"></div>
+            <div class="p-line l2"></div>
+          </div>
+        </div>
+        <div class="heart-row">
+          <span class="heart-icon">♥</span>
+          <div class="hidden-badge">Likes are hidden</div>
+        </div>
+        <div class="likes-sub">Focus on the content, not the count.</div>
+      </div>
+    </div>
+
+    <!-- PANEL 3 -->
+    <div class="panel panel-3">
+      <div class="panel-label">Feature 04 / 06</div>
+      <div class="panel-title">Opt-in<br>notifications</div>
+      <div class="panel-desc">You choose what pings you — no surprise alerts designed to pull you back against your will.</div>
+      <div class="anim-box">
+        <div class="bell-wrap">
+          <span class="bell">🔔</span>
+          <div class="notif-dot"></div>
+        </div>
+        <div class="toggle-list">
+          <div class="toggle-row">
+            <span class="toggle-label">DMs from friends</span>
+            <div class="toggle on" id="t1"></div>
+          </div>
+          <div class="toggle-row">
+            <span class="toggle-label">Trending topics</span>
+            <div class="toggle off" id="t2"></div>
+          </div>
+          <div class="toggle-row">
+            <span class="toggle-label">Suggested posts</span>
+            <div class="toggle off" id="t3"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL 4 -->
+    <div class="panel panel-4">
+      <div class="panel-label">Feature 05 / 06</div>
+      <div class="panel-title">Quiet hours<br>at night</div>
+      <div class="panel-desc">Social media goes silent at bedtime. Rest undisrupted — your feed will patiently wait till morning.</div>
+      <div class="anim-box">
+        <div class="moon-sun">
+          <span class="moon-icon">🌙</span>
+          <span class="arrow-icon">→</span>
+          <span class="sun-icon">☀️</span>
+        </div>
+        <div class="quiet-label">Quiet mode: 10 PM → 7 AM</div>
+        <div class="quiet-bar"><div class="quiet-fill"></div></div>
+        <div class="quiet-sub">Notifications paused overnight</div>
+      </div>
+    </div>
+
+    <!-- PANEL 5 -->
+    <div class="panel panel-5">
+      <div class="panel-label">Feature 06 / 06</div>
+      <div class="panel-title">Chronological<br>feed option</div>
+      <div class="panel-desc">See posts in the order they were shared — no algorithm amplifying the most triggering content.</div>
+      <div class="anim-box">
+        <div class="chron-header">↓ newest first</div>
+        <div class="feed-loop-wrap">
+          <div class="feed-list" id="feedList">
+            <div class="feed-item">
+              <div class="f-avatar fa1"></div>
+              <div class="f-lines"><div class="f-line fl1"></div><div class="f-line fl2"></div></div>
+              <div class="f-time">just now</div>
+            </div>
+            <div class="feed-item">
+              <div class="f-avatar fa2"></div>
+              <div class="f-lines"><div class="f-line fl1"></div><div class="f-line fl2"></div></div>
+              <div class="f-time">4 min ago</div>
+            </div>
+            <div class="feed-item">
+              <div class="f-avatar fa3"></div>
+              <div class="f-lines"><div class="f-line fl1"></div><div class="f-line fl2"></div></div>
+              <div class="f-time">12 min ago</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Nav -->
+<button class="arrow-btn arrow-left" id="prevBtn">←</button>
+<button class="arrow-btn arrow-right" id="nextBtn">→</button>
+<div class="dots-nav" id="dotsNav"></div>
+<div class="hint">swipe or use arrows →</div>
+
+<script>
+  const track = document.getElementById('track');
+  const dotsNav = document.getElementById('dotsNav');
+  const progressBar = document.getElementById('progressBar');
+  const slideCounter = document.getElementById('slideCounter');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const TOTAL = 6;
+  let current = 0;
+
+  // Build dots
+  for (let i = 0; i < TOTAL; i++) {
+    const d = document.createElement('button');
+    d.className = 'dot-btn' + (i === 0 ? ' active' : '');
+    d.setAttribute('aria-label', 'Go to slide ' + (i+1));
+    d.addEventListener('click', () => goTo(i));
+    dotsNav.appendChild(d);
+  }
+
+  function goTo(idx) {
+    current = Math.max(0, Math.min(TOTAL - 1, idx));
+    track.style.transform = `translateX(-${current * 100}vw)`;
+    progressBar.style.width = ((current + 1) / TOTAL * 100) + '%';
+    slideCounter.textContent = (current + 1) + ' / ' + TOTAL;
+    document.querySelectorAll('.dot-btn').forEach((d, i) => d.classList.toggle('active', i === current));
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === TOTAL - 1;
+
+    // Reset feed animation on slide 5
+    if (current === 5) restartFeed();
+  }
+
+  prevBtn.addEventListener('click', () => goTo(current - 1));
+  nextBtn.addEventListener('click', () => goTo(current + 1));
+
+  // Keyboard
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') goTo(current + 1);
+    if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   goTo(current - 1);
+  });
+
+  // Touch swipe
+  let touchStartX = null, touchStartY = null;
+  document.addEventListener('touchstart', e => {
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+  document.addEventListener('touchend', e => {
+    if (touchStartX === null) return;
+    const dx = touchStartX - e.changedTouches[0].clientX;
+    const dy = touchStartY - e.changedTouches[0].clientY;
+    if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 44) {
+      dx > 0 ? goTo(current + 1) : goTo(current - 1);
+    }
+    touchStartX = touchStartY = null;
+  }, { passive: true });
+
+  // Confetti
+  const confettiWrap = document.getElementById('confettiWrap');
+  const colors = ['#3b82f6','#60a5fa','#34d399','#f472b6','#fbbf24','#a78bfa','#fb7185'];
+  for (let i = 0; i < 22; i++) {
+    const d = document.createElement('div');
+    d.className = 'cdot';
+    const sz = 5 + Math.random() * 9;
+    d.style.cssText = `width:${sz}px;height:${sz}px;background:${colors[i % colors.length]};left:${Math.random()*96}%;bottom:${Math.random()*25}%;animation-delay:${Math.random()*3.5}s;animation-duration:${3+Math.random()*2}s;`;
+    confettiWrap.appendChild(d);
+  }
+
+  // Feed restart
+  function restartFeed() {
+    const items = document.querySelectorAll('.feed-item');
+    items.forEach(el => {
+      el.style.animation = 'none';
+      el.offsetHeight; // reflow
+      el.style.animation = '';
+    });
+  }
+
+  // Toggle click
+  document.querySelectorAll('.toggle').forEach(t => {
+    t.addEventListener('click', () => {
+      t.classList.toggle('on');
+      t.classList.toggle('off');
+    });
+  });
+
+  // Init state
+  goTo(0);
+</script>
+</body>
+</html>
